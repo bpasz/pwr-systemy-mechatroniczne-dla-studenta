@@ -3,7 +3,8 @@
 FROM osrf/ros:jazzy-desktop
 
 ARG DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# apt-get upgrade: wszystkie pakiety ROS z jednej synchronizacji (inaczej błąd ABI, zob. prowadzacy/L4-blad-map-at.md).
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         ros-jazzy-turtlesim \
         ros-jazzy-rqt-graph \
         ros-jazzy-ros-gz \
